@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wix Clone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #0d3f5f;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 60px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    height: 500px;
+    background: url("mountains\ view.avif") center/cover no-repeat;
+}
+
+/* CARD INSIDE HERO */
+.card {
+    position: absolute;
+    bottom: -80px; /* pushes into next section */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f2f2f2;
+    padding: 40px 70px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.card p {
+    font-size: 13px;
+    color: #333;
+}
+
+.card h1 {
+    margin: 15px 0;
+    font-size: 34px;
+    letter-spacing: 2px;
+    color: #0d3f5f;
+}
+
+.card button {
+    padding: 10px 25px;
+    border: 1px solid #0d3f5f;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* SECTION */
+.section {
+    background: white;
+    padding: 140px 60px 80px; /* space for overlap */
+    text-align: center;
+}
+
+/* GRID */
+.grid {
+    display: flex;
+    justify-content: space-between;
+}
+
+.box {
+    width: 30%;
+}
+
+.box h2 {
+    font-size: 18px;
+    color: #0d3f5f;
+    margin-bottom: 20px;
+}
+
+.box p {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.box button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: 1px solid #0d3f5f;
+    background: transparent;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    .grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .box {
+        width: 80%;
+        margin-bottom: 30px;
+    }
+
+    .card {
+        width: 90%;
+        padding: 25px;
+    }
+}
+
+/* SECTION WITH IMAGE */
+    .about {
+      position: relative;
+      height: 400px;
+      background: url("https://static.wixstatic.com/media/82fcd3_47a465bb9c6f4b52a0cc83f281806af8~mv2.jpg/v1/fill/w_2000,h_728,al_c,q_85,enc_avif,quality_auto/82fcd3_47a465bb9c6f4b52a0cc83f281806af8~mv2.jpg") no-repeat center/cover;
+    }
+
+    /* OVERLAY (makes image faded) */
+    .about::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.8); /* adjust opacity here */
+    }
+
+    /* CONTENT CENTERED */
+    .content {
+      position: relative;
+      z-index: 1; /* keeps text above overlay */
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center; /* vertical center */
+      align-items: center;     /* horizontal center */
+      text-align: center;
+      padding: 20px;
+      color: #2c3e50;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    p {
+      max-width: 500px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: 1px solid #2c3e50;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2c3e50;
+      color: white;
+    }
+
+
+
+    /* SERVICES SECTION */
+.services {
+  padding: 60px 40px;
+  background: #f5f5f5;
+  text-align: center;
+}
+
+.services h2 {
+  margin-bottom: 40px;
+  letter-spacing: 2px;
+  color: #2c3e50;
+  font-size: 10px;
+}
+
+/* ROW (VERY IMPORTANT FOR 4 IN ONE LINE) */
+.services-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* BOX */
+.service-box {
+  width: 23%;   /* THIS MAKES 4 IN ONE LINE */
+  text-align: left;
+}
+
+/* IMAGE */
+.service-box img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* TEXT */
+.num {
+  margin: 10px 0 5px;
+  color: gray;
+}
+
+.service-box h3 {
+  margin: 5px 0;
+  font-size: 16px;
+  font-size: 20px;
+}
+
+.service-box p {
+  font-size: 13px;
+  color: #555;
+}
+
+/* SECTION */
+.services {
+  padding: 60px 80px;
+  background: #f7f7f7;
+}
+
+/* TITLE */
+.services h2 {
+  text-align: center;
+  margin-bottom: 50px;
+  letter-spacing: 2px;
+  color: #2c3e50;
+  font-size: 25px;
+}
+
+/* ROW */
+.services-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* CARD */
+.service-card {
+  width: 23%;
+}
+
+/* IMAGE */
+.service-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+/* NUMBER */
+.num {
+  display: block;
+  margin-top: 15px;
+  font-size: 13px;
+  color: gray;
+}
+
+/* TITLE */
+.service-card h3 {
+  margin: 8px 0;
+  font-size: 16px;
+  color: #000;
+}
+
+/* TEXT */
+.service-card p {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.6;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h3>JAMES CONSULTING</h3>
+    <ul class="nav-links">
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Plans & Pricing</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="card">
+        <p>Developing Innovative Strategies</p>
+        <h1>ACHIEVING GROWTH</h1>
+        <button>Free Consultation</button>
+    </div>
+</div>
+
+<!-- SECTION -->
+<div class="section">
+    <div class="grid">
+
+        <div class="box">
+            <h2>SERVICES</h2>
+            <p>I'm a paragraph. Click here to add your<br>
+            own text and edit me. Its easy. Just click <br>
+            “Edit Text” or double click me to add your <br>
+            own content and make changes to the font.<br>
+            Im a great place for you to tell a story and <br>
+            let your users know a little more about you.</p>
+            <button>More Info</button>
+        </div>
+
+        <div class="box">
+            <h2>PROJECTS</h2>
+            <p>I'm a paragraph. Click here to add your<br>
+            own text and edit me. Its easy. Just click <br>
+            “Edit Text” or double click me to add your <br>
+            own content and make changes to the font.<br>
+            Im a great place for you to tell a story and <br>
+            let your users know a little more about you.</p>
+            <button>More Info</button>
+        </div>
+
+        <div class="box">
+            <h2>CLIENTS</h2>
+            <p>I'm a paragraph. Click here to add your<br>
+            own text and edit me. It’s easy. Just click <br>
+            “Edit Text” or double click me to add your <br>
+            own content and make changes to the font.<br>
+            I’m a great place for you to tell a story and <br>
+            let your users know a little more about you.</p>
+            <button>More Info</button>
+        </div>
+
+    </div>
+</div>
+
+<section class="about">
+    <div class="content">
+      <h2>ABOUT US</h2>
+
+      <p>
+        I'm a paragraph. Click here to add your own text and edit me. Its easy. Just click “Edit 
+        Text” or double click me to add your own content and make changes to the font. Feel free 
+        to drag and drop me anywhere you like on your page. m a great place for you to tell a
+        story and let your users know a little more about you.
+      </p><br><br>
+
+      <p>
+        This is a great space to write a long text about your company and your services. You can 
+        use this space to go into a little more detail about your company. Talk about your team
+        and what services you provide. Tell your visitors the story of how you came up with the idea 
+        for your business and what makes you different from your competitors. Make your
+        company stand out and show your visitors who you are.
+      </p>
+
+      <button>Learn More</button>
+    </div>
+  </section>
+
+  <section class="services">
+  <h2>OUR SERVICES</h2>
+
+  <div class="services-row">
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_dae59a52e2274d72b9826ba66671cc8d~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_dae59a52e2274d72b9826ba66671cc8d~mv2.jpg">
+      <p class="num">01.</p>
+      <h3>Custom Project</h3>
+      <p>We tailor our services <br>
+        precisely to your unique <br>
+        requirements. This package <br>
+        is designed to address <br>
+        specific challenges or goals,</p>
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_66423b8b94974a04ae261649266370a7~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_66423b8b94974a04ae261649266370a7~mv2.jpg">
+      <p class="num">02.</p>
+      <h3>Personal Solution Planning</h3>
+      <p>Receive bespoke solutions<br> 
+        crafted after in-depth <br>
+        discussions about your <br>
+        individual needs and <br>
+        aspirations. We focus on </p>
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_e2936f897f5d4b1b824e723b2384653d~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_e2936f897f5d4b1b824e723b2384653d~mv2.jpg">
+      <p class="num">03.</p>
+      <h3>Expert Guidance Package</h3>
+      <p>Gain access to our team's <br>
+        specialized knowledge and <br>
+        insights. This package offers <br>
+        comprehensive advice and strategic direction to help.</p>
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_a04f1fe44414475587b752835a2c4d0c~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_a04f1fe44414475587b752835a2c4d0c~mv2.jpg">
+      <p class="num">04.</p>
+      <h3>Custom Project</h3>
+      <p>Need a unique solution<br>
+        tailored to your specific needs? Our team will work <br>
+        closely with you to define project scope, develop<br>
+        to tackle complex challenges and deliver bespoke outcomes.</p>
+    </div>
+
+  </div>
+  </section>
+  
+  <section class="services">
+   <div class="services-row">
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_80aeaed7d2f645b89fb49a75b6a7c0f8~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_80aeaed7d2f645b89fb49a75b6a7c0f8~mv2.jpg">
+      <p class="num">05.</p>
+      <h3>Personal Solution Planning</h3>
+      <p>
+        Let us understand your individual requirements<br>
+        and aspirations.We offer dedicated sessions to <br>
+        explore your situation, identify key goals, and <br>
+        map out a personalized strategy. Our approach <br>
+        ensures that your specific needs are at the forefront<br>
+        of our planning.<br>
+      </p>
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_234b2c42586a4749add69937a8fbc444~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_234b2c42586a4749add69937a8fbc444~mv2.jpg">
+      <p class="num">06.</p>
+      <h3>Expert Guidance Package</h3>
+      <p>
+    Leverage our deep industry knowledge and<br>
+    experience to navigate your toughest decisions.<br> 
+    This package provides access to expert insights,<br> 
+    strategic advice, and detailed recommendations to <br>
+    help you achieve your objectives. We guide you <br>
+    through complex landscapes with confidence.<br>
+      </p>
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_10ddb949d8704deea90a5c285d6c00cd~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_10ddb949d8704deea90a5c285d6c00cd~mv2.jpg">
+      <p class="num">07.</p>
+      <h3>Custom Project Development</h3>
+      <p>
+        Bring your unique vision to life with our 
+        bespoke solutions, meticulously designed 
+        to meet your specific requirements. We 
+        collaborate closely with you from concept
+        to completion, ensuring a one-of-a-kind 
+        outcome tailored for maximum impact and satisfaction.
+      </p>
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_cca34803ffa54051b331b94979ea7557~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_cca34803ffa54051b331b94979ea7557~mv2.jpg">
+      <p class="num">08.</p>
+      <h3>Personalized Strategy Session</h3>
+      <p>
+       Unlock your potential with our dedicated
+       planning service, where we delve into your 
+       distinct challenges and objectives. Through 
+       attentive listening and insightful discussion, 
+       we map out actionable steps to guide you 
+       toward achieving your goals effectively.
+      </p>
+    </div>
+ </div>
+</section>
+
+<section class="services">
+   <div class="services-row">
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_62efd862cb0a4a799d6e10464bcecbd2~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_62efd862cb0a4a799d6e10464bcecbd2~mv2.jpg">
+      <p class="num">09.</p>
+      <h3>Client Success Roadmap</h3>
+      <p>
+        Navigate your journey with confidence 
+        using our comprehensive roadmap service, 
+        designed by seasoned professionals. We 
+        illuminate the path forward, providing clear, 
+        expert-backed direction to overcome 
+        obstacles and achieve your desired 
+        outcomes efficiently.
+      </p>
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_6212b161ccb84c5f920a16feec6124cc~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_6212b161ccb84c5f920a16feec6124cc~mv2.jpg">
+      <p class="num">10.</p>
+      <h3>Custom Project</h3>
+      <p>
+    Unlock unique solutions tailored precisely 
+    to your specific needs. This service is 
+    designed for bespoke requirements that 
+    demand creative problem-solving and 
+    innovative approaches. We collaborate 
+    closely with you to ensure the final 
+    outcome perfectly aligns with your vision 
+    and objectives.
+ </p>
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_f1249e328137422aac895d98c9e21429~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_f1249e328137422aac895d98c9e21429~mv2.jpg">
+      <p class="num">11.</p>
+      <h3>Personal Solution Planning</h3>
+      <p>
+        Receive a personalized roadmap crafted to
+         address your individual goals and 
+         circumstances. We dive deep into 
+         understanding your situation to develop 
+         actionable plans. This service focuses on 
+         strategic guidance to help you navigate 
+         complexities and achieve desired 
+         outcomes efficiently.
+      </p>
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_6eba527e7d654af6916a1169e5db1ffc~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_6eba527e7d654af6916a1169e5db1ffc~mv2.jpg">
+      <p class="num">12.</p>
+      <h3>Expert Guidance Package</h3>
+      <p>
+       Tap into our extensive knowledge and 
+       experience to gain valuable insights for 
+       your endeavors. This package offers 
+       structured advice and strategic 
+       recommendations to steer your project in
+        the right direction. Leverage our expertise 
+        to overcome obstacles and seize 
+        opportunities effectively.
+      </p>
+    </div>
+ </div>
+</section>
+
+  <section class="services">
+   <div class="services-row">
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_7d631f1afcc4490f95ddc8ce4adaf084~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_7d631f1afcc4490f95ddc8ce4adaf084~mv2.jpg">
+      <p class="num">13.</p>
+      <h3>Custom Project</h3>
+      <p>
+        This service is designed to tackle unique 
+        challenges and opportunities specific to 
+        your needs. We'll work collaboratively to define scope, objectives, and deliverables,
+         ensuring a tailored solution that perfectly 
+         fits your requirements and goals
+      </p>
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_ca79f6a00093405b886d6459e204b9f7~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_ca79f6a00093405b886d6459e204b9f7~mv2.jpg">
+      <p class="num">14.</p>
+      <h3>Personal Solution Planning</h3>
+      <p>
+    Engage in a dedicated session to discuss 
+    your individual requirements and goals. We
+     focus on understanding your precise 
+     situation to map out a clear and actionable
+      path forward, providing personalized
+       advice and next steps.
+    </p>
+    </div>
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_5f4c151c545b48f799802b808a0734fd~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_5f4c151c545b48f799802b808a0734fd~mv2.jpg">
+      <p class="num">15.</p>
+      <h3>Expert Guidance Package</h3>
+      <p>
+        Leverage our accumulated knowledge and 
+        experience to navigate complex decisions. 
+        This package provides structured insights, 
+        strategic recommendations, and expert
+         advice to guide your choices effectively.
+      </p>
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/11062b_d200caf52a5b427fa6e0b42ee3821b94~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/11062b_d200caf52a5b427fa6e0b42ee3821b94~mv2.jpg">
+      <p class="num">16.</p>
+      <h3>Custom Project</h3>
+      <p>
+      This service is designed to tackle your 
+      unique challenges. We collaborate closely 
+      with you to understand your specific needs 
+      and objectives. Our team will then develop 
+      a tailored solution to meet your exact
+       requirements. Experience a solution built 
+       just for you.
+      </p>
+    </div>
+ </div>
+</section>
+
+
+
+<section class="services">
+   <div class="services-row">
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_9c9777f3366242aca7f3511799c00363~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_9c9777f3366242aca7f3511799c00363~mv2.jpg">
+      <p class="num">17.</p>
+      <h3>Personal Solution Planning</h3>
+      <p>
+        Get a personalized strategy tailored to your 
+        individual situation. We take the time to 
+        listen and understand your goals. Our 
+        experts will provide a clear,actionable plan 
+        designed for your success. Achieve your 
+        objectives with confidence.
+        
+      </p>
+      
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/11062b_d200caf52a5b427fa6e0b42ee3821b94~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/11062b_d200caf52a5b427fa6e0b42ee3821b94~mv2.jpg">
+      <p class="num">18.</p>
+      <h3>Expert Guidance Package</h3>
+      <p>
+    Benefit from our collective expertise to 
+    navigate complex situations. This package 
+    offers comprehensive support and insights 
+    from industry professionals. We help you
+     make informed decisions and steer clear of 
+     common pitfalls. Unlock your potential with
+      seasoned advice.
+    </p>
+    </div>
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_31a205ab223c4c488ca6c632d4eea099~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_31a205ab223c4c488ca6c632d4eea099~mv2.jpg">
+      <p class="num">19.</p>
+      <h3>Custom Project</h3>
+      <p>
+        We specialize in creating bespoke solutions 
+        tailored to your unique requirements. Our 
+        team collaborates closely with you, 
+        ensuring every detail aligns with your vision 
+        and objectives. From concept to execution, 
+        we deliver an unparalleled experience 
+        designed for your specific needs. Let us 
+        bring your innovative ideas to life.
+      </p>
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_c23a6a060c5946889ce2d562d31d82a4~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_c23a6a060c5946889ce2d562d31d82a4~mv2.jpg">
+      <p class="num">20.</p>
+      <h3>Personal Solution Planning</h3>
+      <p>
+     Understand your individual needs through 
+     dedicated, one-on-one sessions. We work 
+     with you to define your goals and 
+     challenges clearly. Together, we map out 
+     a personalized strategy to achieve your
+     desired outcomes effectively. Our 
+     commitment is to provide you with a clear 
+     path forward.
+      </p>
+    </div>
+ </div>
+</section>
+
+
+<section class="services">
+   <div class="services-row">
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_df1849d863554e07b9de36f0c243ee62~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_df1849d863554e07b9de36f0c243ee62~mv2.jpg">
+      <p class="num">21.</p>
+      <h3>Expert Guidance Package</h3>
+      <p>
+        Leverage our deep industry knowledge 
+        and strategic insights to navigate complex
+        challenges. This package offers structured support to help you make informed 
+        decisions and optimize your approach. 
+        Receive actionable advice and a clear 
+        roadmap to accelerate your success. 
+        We empower you with the tools and expertise
+        needed.
+        
+      </p>
+      
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_bce3d6566c45479488e1019744da5987~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_bce3d6566c45479488e1019744da5987~mv2.jpg">
+      <p class="num">22.</p>
+      <h3>Expert Guidance Package</h3>
+      <p>
+    We delve into your unique requirements to 
+    craft a bespoke solution tailored precisely 
+    to your needs. Our process ensures every 
+    detail is considered, delivering an outcome 
+    that perfectly fits your vision and 
+    objectives.
+    </p>
+    </div>
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_f8862f06318e4435a802cc9db8290e9d~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_f8862f06318e4435a802cc9db8290e9d~mv2.jpg">
+      <p class="num">23.</p>
+      <h3>Personal Solution Planning</h3>
+      <p>
+      Navigate your challenges with a dedicated 
+      plan designed around your specific 
+      situation. We work closely with you to 
+      understand your goals and develop a clear,
+       actionable roadmap for success. Our 
+       approach ensures personalized strategies 
+       that align with your individual circumstances.
+      </p>
+    </div>
+
+    <div class="service-box">
+      <img src="https://static.wixstatic.com/media/323cdb_fea01ad0d4ec4464acfe497078eb270f~mv2.jpg/v1/fill/w_348,h_348,fp_0.50_0.50,lg_1,q_80,enc_auto/323cdb_fea01ad0d4ec4464acfe497078eb270f~mv2.jpg">
+      <p class="num">24.</p>
+      <h3>Personal Solution Planning</h3>
+      <p>
+    Leverage our extensive industry knowledge 
+    to gain clarity and direction. This package 
+    offers comprehensive insights and strategic 
+    recommendations to help you overcome
+    obstacles and achieve your desired 
+    outcomes. We provide the expert 
+    perspective you need to move forward 
+    confidently.
+      </p>
+    </div>
+ </div>
+</section>
+
+
+
+
+
+</body>
+</html>
